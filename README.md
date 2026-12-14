@@ -65,9 +65,20 @@ Enter the database.
 \c gator
 ```
 
-Create the user and password.
+Create the user with a password.
 ```
-ALTER USER gatorUser PASSWORD 'gatorPassword';
+CREATE USER gator_user WITH PASSWORD 'gatorPassword';
+```
+
+Or create the user first, and set the password afterwards.
+```
+CREATE USER gator_user;
+ALTER USER gator_user WITH PASSWORD 'gatorPassword';
+```
+
+Make the user the owner of the database, so it can create the tables.
+```
+ALTER DATABASE gator OWNER TO gator_user;
 ```
 
 You can have a bit more creativity here, what's matter is having the configuration:
@@ -75,10 +86,10 @@ You can have a bit more creativity here, what's matter is having the configurati
 - PostgreSQL server IP or hostname: by default we can expect localhost if installed locally.
 - The port: 5432 by default.
 - Schema name: by default gator here.
-- The user name: we choosed gatorUser.
+- The user name: we choosed gator_user.
 - The user password: we choosed gatorPassword.
 
-Then you can create in your home the configuration file, a json file called: .gatorconfig.json
+Then you can create the configuration file at the root of the project (next to package.json), a json file called: .gatorconfig.json
 
 To initialise the project you only need the database connection chain:
 ```
@@ -88,7 +99,7 @@ To initialise the project you only need the database connection chain:
 ```
 
 ```
-<protocol>://gatorUser:gatorPassword@localhost:5432/gator?sslmode=disable
+<protocol>://gator_user:gatorPassword@localhost:5432/gator?sslmode=disable
 ```
 - protocol: postgres
 - user: the username to access the database.
@@ -111,12 +122,12 @@ npm install
 
 generate the tables:
 ```
-npm generate
+npm run generate
 ```
 
 create the tables:
 ```
-npm migrate
+npm run migrate
 ```
 
 Now you are ready to use the application.
